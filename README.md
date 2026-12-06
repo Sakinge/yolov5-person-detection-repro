@@ -53,7 +53,7 @@
 因为要加载 YOLOv5 本地源码，运行前需要把本脚本放进一个 YOLOv5 仓库目录下：
 
 ```bash
-# 1. 准备 YOLOv5 环境（见 requirements.txt）
+# 1. 准备 YOLOv5 环境（用 YOLOv5 上游仓库自带的 requirements.txt）
 pip install -r requirements.txt
 
 # 2. 把本仓库的 flask_yolo_view.py 放到 YOLOv5 根目录
@@ -62,6 +62,18 @@ pip install -r requirements.txt
 python flask_yolo_view.py
 # 按脚本里配置的端口访问（仓库中这一版是 8000）
 ```
+
+### 运行效果
+
+启动后浏览器访问，上传一张图片就能看到带框的检测结果：
+
+| 初始界面（未上传） | 上传图片后的结果 |
+|---|---|
+| ![](docs/screenshots/web-demo-form.png) | ![](docs/screenshots/web-demo-detect.png) |
+
+终端里可以看到模型加载信息（213 层 / 7,225,885 参数 / 16.4 GFLOPs）和每次请求的访问日志：
+
+![终端启动与请求日志](docs/screenshots/web-demo-console.png)
 
 ## 用 Apifox 联调
 
@@ -73,7 +85,9 @@ python flask_yolo_view.py
 
 ## 环境
 
-`requirements.txt` 是训练与 Demo 所在环境的完整 `pip freeze`（Python 3.8 / torch 2.4.1 / ultralytics 8.2.101 等）。
+运行环境是 Python 3.9 + `torch 2.2.2+cpu`，依赖按 YOLOv5 上游仓库的 `requirements.txt` 安装即可。
+
+> 本仓库**不附个人环境的 pip freeze** —— 上游仓库里那份 `myrequirements.txt` 是原作者的环境快照，不代表我这边，因此没有收录。
 
 ## 来源与版权声明
 
@@ -83,9 +97,9 @@ python flask_yolo_view.py
 | 改造后的训练/推理脚本、检测接口 | [wzjahucm/yolov5](https://gitee.com/wzjahucm/yolov5)（作者：汪子健 / Zijian Wang） | ❌ |
 | 人形检测数据集（39 + 8 张） | 同上 | ❌ |
 | 预训练权重 `yolov5s.pt` / `yolov5s_human_det.pt` | 同上 | ❌ |
-| `flask_yolo_view.py`、训练结果截图、README | **本人整理** | ✅ |
+| `flask_yolo_view.py`、训练结果与运行截图、README | **本人整理** | ✅ |
 
-- 本仓库**不包含任何真实场景照片或数据集图像**，截图仅为 matplotlib 生成的图表、终端日志与 Apifox 界面；
+- 本仓库**不包含数据集图像或监控画面**；截图除 matplotlib 图表与终端日志外，Demo 效果图里那张被检测的图片是**网络素材**，仅用于演示接口输出，不属于本仓库资产；
 - 复现对象与数据集的权利归原作者，此处仅作学习记录与技术交流；如需使用上游代码，请遵守 AGPL-3.0 并署名原作者。
 
 ## 局限
