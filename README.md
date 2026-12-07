@@ -1,9 +1,10 @@
 # YOLOv5 单类人形检测 · 复现记录
 
-> 复现对象是 Gitee 上的 [wzjahucm/yolov5](https://gitee.com/wzjahucm/yolov5) —— 一个基于 Ultralytics YOLOv5 的单类（person）检测工程。
+> 在**汪子健老师**指导下完成的 YOLOv5 单类（person）检测复现实验。
+> 复现对象是汪老师 Gitee 上的 [wzjahucm/yolov5](https://gitee.com/wzjahucm/yolov5) —— 一个基于 Ultralytics YOLOv5 的单类检测工程。
 >
 > 本仓库**只收录我自己产出的东西**：一次完整的训练复现结果、一个网页 Demo 脚本、以及用 Apifox 联调这个 Demo 的截图。
-> **上游源码、数据集与预训练权重版权归原作者，均未包含在本仓库中。**
+> **上游源码、数据集与预训练权重版权归汪子健老师，均未包含在本仓库中。**
 
 ![训练曲线](docs/screenshots/training-curves.png)
 
@@ -18,8 +19,8 @@
 | ✅ **复现训练** | 用上游提供的数据集，从 `yolov5s.pt` 起训 100 个 epoch，在本机 CPU 上跑出 mAP@0.5 = **0.814** 的模型 |
 | ✅ **网页 Demo** | 自己写的 `flask_yolo_view.py`：上传图片 → 调 YOLOv5 推理 → 页面直接回显带框结果 |
 | ✅ **接口联调** | 用 Apifox 以 `form-data` 调自己的 Demo 接口，验证请求参数与响应 |
-| ❌ **检测/训练框架** | YOLOv5 来自 Ultralytics，训练脚本的改造由上游作者完成，不是我写的 |
-| ❌ **数据集** | `human_detection_dataset`（39 训练 / 8 验证）由上游作者采集与标注，版权归其所有，未随本仓库分发 |
+| ❌ **检测/训练框架** | YOLOv5 来自 Ultralytics，训练脚本的改造由**汪子健老师**完成，不是我写的 |
+| ❌ **数据集** | `human_detection_dataset`（39 训练 / 8 验证）由汪老师采集与标注，版权归其所有，未随本仓库分发 |
 
 ## 复现结果
 
@@ -87,20 +88,24 @@ python flask_yolo_view.py
 
 运行环境是 Python 3.9 + `torch 2.2.2+cpu`，依赖按 YOLOv5 上游仓库的 `requirements.txt` 安装即可。
 
-> 本仓库**不附个人环境的 pip freeze** —— 上游仓库里那份 `myrequirements.txt` 是原作者的环境快照，不代表我这边，因此没有收录。
+> 本仓库**不附个人环境的 pip freeze** —— 上游仓库里那份 `myrequirements.txt` 是汪老师的环境快照，不代表我这边，因此没有收录。
 
 ## 来源与版权声明
 
 | 内容 | 来源 | 本仓库是否包含 |
 |---|---|---|
 | YOLOv5 框架 | [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5)，AGPL-3.0 | ❌ |
-| 改造后的训练/推理脚本、检测接口 | [wzjahucm/yolov5](https://gitee.com/wzjahucm/yolov5)（作者：汪子健 / Zijian Wang） | ❌ |
-| 人形检测数据集（39 + 8 张） | 同上 | ❌ |
+| 改造后的训练/推理脚本、检测接口 | **汪子健老师** · [gitee.com/wzjahucm/yolov5](https://gitee.com/wzjahucm/yolov5) | ❌ |
+| 人形检测数据集（39 + 8 张） | 同上（汪子健老师采集标注） | ❌ |
 | 预训练权重 `yolov5s.pt` / `yolov5s_human_det.pt` | 同上 | ❌ |
 | `flask_yolo_view.py`、训练结果与运行截图、README | **本人整理** | ✅ |
 
 - 本仓库**不包含数据集图像或监控画面**；截图除 matplotlib 图表与终端日志外，Demo 效果图里那张被检测的图片是**网络素材**，仅用于演示接口输出，不属于本仓库资产；
-- 复现对象与数据集的权利归原作者，此处仅作学习记录与技术交流；如需使用上游代码，请遵守 AGPL-3.0 并署名原作者。
+- 复现对象与数据集的权利归**汪子健老师**所有，此处仅作学习记录与技术交流；如需使用上游代码，请遵守 AGPL-3.0 并同时署名 Ultralytics 与汪子健老师。
+
+## 致谢
+
+感谢**汪子健老师**提供 YOLOv5 单类检测的工程框架与数据集，并指导本次复现训练；本仓库只展示我在此基础上做的训练复现、网页 Demo 与接口联调部分。
 
 ## 局限
 
